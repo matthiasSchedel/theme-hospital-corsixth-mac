@@ -57,6 +57,31 @@ provided data to:
 If the cask is unavailable, install CorsixTH 0.69.2 from its dmg and rerun the
 data-copy step.
 
+## HD / Modern Resolution Path
+
+CorsixTH is already the modern engine. Keep the v1 install, then set the display
+size in CorsixTH's config or through the in-game Settings -> Display menu:
+
+| Setting | Path | Note |
+|---|---|---|
+| `width` / `height` | `~/.config/CorsixTH/config.txt` | Any value at least `640x480`; larger windows need more GPU/CPU. |
+| `fullscreen` | same config | `true` for fullscreen, `false` for windowed. |
+| Renderer | CorsixTH log | r7 showed `arch: arm64` and `SDL renderer: metal` on this Mac. |
+
+Apply a widescreen windowed config:
+
+```sh
+./scripts/hd-setup.sh 1920 1080
+```
+
+Fullscreen:
+
+```sh
+FULLSCREEN=true ./scripts/hd-setup.sh 2560 1440
+```
+
+This only changes CorsixTH preferences; it does not modify Theme Hospital data.
+
 ## Known caveats
 
 | Caveat | Current state |
@@ -74,6 +99,7 @@ data-copy step.
 |-- screenshots/
 |   `-- main-menu.png
 `-- scripts/
+    |-- hd-setup.sh
     `-- setup.sh
 ```
 
