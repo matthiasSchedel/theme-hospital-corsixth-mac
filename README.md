@@ -57,6 +57,26 @@ provided data to:
 If the cask is unavailable, install CorsixTH 0.69.2 from its dmg and rerun the
 data-copy step.
 
+## Fullscreen / native resolution
+
+CorsixTH can start directly in fullscreen at a larger render size:
+
+```sh
+./scripts/configure-fullscreen.sh
+```
+
+The script updates:
+
+```text
+~/.config/corsixth/config.txt
+```
+
+with `fullscreen = true`, `width = <width>`, and `height = <height>`. It
+detects the first macOS display resolution when possible and falls back to
+`1920x1080`. Override with `FULLSCREEN_WIDTH` and `FULLSCREEN_HEIGHT`.
+
+You can also change the same values from the CorsixTH settings menu.
+
 ## Known caveats
 
 | Caveat | Current state |
